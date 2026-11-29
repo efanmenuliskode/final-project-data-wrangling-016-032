@@ -89,8 +89,8 @@ Proyek ini membangun pipeline *data wrangling* end-to-end yang terukur dan *repr
 ---
 
 ## 6. Member Contributions (Week 14 Checkpoint)
-- **Zefanya Zachary Soelistiono (`5052251032`):** Task A (Data Gathering, Profiling, Data Dictionary, Analytical Questions) & Task B (Data Quality Assessment, Audit Rules, Outlier Detection, Initial `quality_issue_log.csv`, Quantitative DQ Indicators) pada [`notebooks/TSDW_Spotify.ipynb`](notebooks/TSDW_Spotify.ipynb).
-- **Evan Rakadani Tsaqif (`5052251016`):** Task C (Missing-Data Comparison & Controlled Experiment, Cleaning & Standardization, Feature Transformation, Derived-Table Integration, Sensitivity Analysis) pada [`notebooks/03_cleaning_transformation.ipynb`](notebooks/03_cleaning_transformation.ipynb) serta modularisasi kode di [`src/`](src/) dan penataan dokumentasi repositori.
+- **Evan Rakadani Tsaqif (`5052251016`):** Task A (Data Gathering, Profiling, Data Dictionary, Analytical Questions) & Task B (Data Quality Assessment, Audit Rules, Outlier Detection, Initial `quality_issue_log.csv`, Quantitative DQ Indicators) pada [`notebooks/TSDW_Spotify.ipynb`](notebooks/TSDW_Spotify.ipynb).
+- **Zefanya Zachary Soelistiono (`5052251032`):** Task C (Missing-Data Comparison & Controlled Experiment, Cleaning & Standardization, Feature Transformation, Derived-Table Integration, Sensitivity Analysis) pada [`notebooks/03_cleaning_transformation.ipynb`](notebooks/03_cleaning_transformation.ipynb) serta modularisasi kode di [`src/`](src/) dan penataan dokumentasi repositori.
 
 ---
 
