@@ -1,0 +1,4 @@
+Dataset Variant,N Rows,Single-Genre Mean Pop,Cross-Genre Mean Pop,Mean Diff (Cross - Single),Single-Genre Median Pop,Cross-Genre Median Pop,Mann-Whitney p-value
+A. Pre-Dedup Entries (All),32828,38.81,65.51,26.7,42.0,71.0,0.00e+00
+B. Clean Entries (Within-Playlist Dedup),32246,39.01,65.5,26.49,42.0,72.0,0.00e+00
+C. Unique Tracks (Track-Level Dedup),28352,38.02,62.36,24.34,41.0,69.0,0.00e+00
