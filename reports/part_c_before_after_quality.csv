@@ -1,0 +1,7 @@
+Quality Metric,Before Part C (%),After Part C (%)
+"Metadata Completeness (track_name, artist, album)",99.98,100.0
+Within-Playlist Uniqueness (track_id + playlist_id),98.23,100.0
+Text Format Cleanliness (no multi-space / invisible Unicode in playlist_name),96.17,100.0
+Temporal Parseability (strict YYYY-MM-DD -> multi-granularity release_year),94.26,100.0
+Tempo Domain Validity (no tempo <= 0 values),99.997,100.0
+"Semantic Categorical Typing (key, mode, genre as category)",0.0,100.0
