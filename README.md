@@ -26,7 +26,8 @@ Proyek ini membangun pipeline *data wrangling* end-to-end yang terukur dan *repr
 ```text
 .
 ├── notebooks/
-│   ├── TSDW_Spotify.ipynb                 # Task A (Data Understanding) & Task B (Quality Assessment)
+│   ├── 01_data_understanding.ipynb        # Task A (Data Gathering, Profiling & Data Dictionary)
+│   ├── 02_quality_assessment.ipynb        # Task B (Quality Audit, Outliers, Issue Log & DQ Indicators)
 │   └── 03_cleaning_transformation.ipynb   # Task C (Cleaning, Transformation, Integration & Sensitivity)
 ├── spotify_songs.csv                  # Original raw dataset (immutable)
 ├── readmespotify_dataset.md           # Upstream dataset documentation & dictionary
@@ -50,9 +51,11 @@ Proyek ini membangun pipeline *data wrangling* end-to-end yang terukur dan *repr
 │   ├── data_dictionary.csv
 │   ├── quality_issue_log.csv
 │   ├── c1_imputation_comparison.csv
+│   ├── c3_before_after_scaling.csv
 │   ├── c5_sensitivity_aq1_dedup.csv
 │   ├── c5_sensitivity_aq2_outliers.csv
-│   └── c5_sensitivity_aq3_dates.csv
+│   ├── c5_sensitivity_aq3_dates.csv
+│   └── part_c_before_after_quality.csv
 └── figures/
     ├── c1_imputation_comparison.png
     ├── c3_genre_zscore_heatmap.png
@@ -62,11 +65,12 @@ Proyek ini membangun pipeline *data wrangling* end-to-end yang terukur dan *repr
 ---
 
 ## 4. Methodology Summary (Weeks 13–14 Checkpoint)
-- **Task A & B ([`notebooks/TSDW_Spotify.ipynb`](notebooks/TSDW_Spotify.ipynb)):** Identifikasi unit observasi (*track-playlist entry*), pembuatan kamus data, audit missingness (`5` baris metadata kosong), duplikat (`0` exact; `582` duplikat `(track_id, playlist_id)`), format tanggal campuran (`YYYY-MM-DD`, `YYYY-MM`, `YYYY`), pelanggaran aturan domain (`1` `tempo=0`, `6` `loudness > 0 dB`), deteksi outlier IQR, penyusunan `quality_issue_log.csv`, dan 4 indikator kualitas data kuantitatif.
+- **Task A ([`notebooks/01_data_understanding.ipynb`](notebooks/01_data_understanding.ipynb)):** Identifikasi unit observasi (*track-playlist entry*), inspeksi struktur & tipe variabel, pembuatan kamus data, dan perumusan 3 pertanyaan analitis (AQ1–AQ3).
+- **Task B ([`notebooks/02_quality_assessment.ipynb`](notebooks/02_quality_assessment.ipynb)):** Audit missingness (`5` baris metadata kosong), duplikat (`0` exact; `582` duplikat `(track_id, playlist_id)`), format tanggal campuran (`YYYY-MM-DD`, `YYYY-MM`, `YYYY`), pelanggaran aturan domain (`1` `tempo=0`, `6` `loudness > 0 dB`), deteksi outlier IQR + boxplot, penyusunan `quality_issue_log.csv`, dan 4 indikator kualitas data kuantitatif.
 - **Task C ([`notebooks/03_cleaning_transformation.ipynb`](notebooks/03_cleaning_transformation.ipynb)):**
   - **C1 (Missing Data):** Evaluasi *drop vs placeholder* pada 5 baris metadata hilang + eksperimen missingness terkontrol (`10%` MCAR & MAR pada `loudness`) membandingkan *Global Median*, *Subgenre Median*, dan *IterativeImputer (MICE)*.
   - **C2 (Cleaning & Standardization):** Normalisasi `1.257` entri teks `playlist_name` (spasi ganda & karakter tersembunyi Unicode), penghapusan `5` baris metadata hilang, deduplikasi `582` pasangan `(track_id, playlist_id)`, ekstraksi tanggal multi-granularitas, penanganan `tempo=0` menjadi `NaN` + flagging outlier, serta konversi tipe kategorikal.
-  - **C3 (Transformation):** 6 operasi transformasi (normalisasi string, fitur temporal, konstruksi fitur domain & kuadran mood, z-score scaling, agregasi genre/dekade, serta filtering & ranking).
+  - **C3 (Transformation):** 6 operasi transformasi (normalisasi string, fitur temporal, konstruksi fitur domain & kuadran mood, z-score scaling + tabel *Before vs After*, agregasi genre/dekade, serta filtering & ranking).
   - **C4 (Integration):** Konstruksi dan penggabungan tervalidasi (`m:1`) dari `track_exposure_summary` dan `subgenre_audio_baseline`.
   - **C5 (Sensitivity Analysis):** Evaluasi dampak strategi deduplikasi (AQ1), perlakuan outlier/boundary (AQ2), dan pembuangan tanggal parsial terhadap bias historis dekade 1950s–1980s (AQ3).
 
@@ -83,13 +87,14 @@ Proyek ini membangun pipeline *data wrangling* end-to-end yang terukur dan *repr
    pip install -r requirements.txt
    ```
 3. Jalankan notebook secara berurutan (atau eksekusi langsung Part C dari raw data):
-   - [`notebooks/TSDW_Spotify.ipynb`](notebooks/TSDW_Spotify.ipynb) — Task A & B
+   - [`notebooks/01_data_understanding.ipynb`](notebooks/01_data_understanding.ipynb) — Task A
+   - [`notebooks/02_quality_assessment.ipynb`](notebooks/02_quality_assessment.ipynb) — Task B
    - [`notebooks/03_cleaning_transformation.ipynb`](notebooks/03_cleaning_transformation.ipynb) — Task C (otomatis membaca `spotify_songs.csv` lokal dan mengekspor seluruh artefak ke `data/`, `reports/`, dan `figures/`).
 
 ---
 
 ## 6. Member Contributions (Week 14 Checkpoint)
-- **Evan Rakadani Tsaqif (`5052251016`):** Task A (Data Gathering, Profiling, Data Dictionary, Analytical Questions) & Task B (Data Quality Assessment, Audit Rules, Outlier Detection, Initial `quality_issue_log.csv`, Quantitative DQ Indicators) pada [`notebooks/TSDW_Spotify.ipynb`](notebooks/TSDW_Spotify.ipynb).
+- **Evan Rakadani Tsaqif (`5052251016`):** Task A (Data Gathering, Profiling, Data Dictionary, Analytical Questions) & Task B (Data Quality Assessment, Audit Rules, Outlier Detection, Initial `quality_issue_log.csv`, Quantitative DQ Indicators) pada [`notebooks/01_data_understanding.ipynb`](notebooks/01_data_understanding.ipynb) dan [`notebooks/02_quality_assessment.ipynb`](notebooks/02_quality_assessment.ipynb).
 - **Zefanya Zachary Soelistiono (`5052251032`):** Task C (Missing-Data Comparison & Controlled Experiment, Cleaning & Standardization, Feature Transformation, Derived-Table Integration, Sensitivity Analysis) pada [`notebooks/03_cleaning_transformation.ipynb`](notebooks/03_cleaning_transformation.ipynb) serta modularisasi kode di [`src/`](src/) dan penataan dokumentasi repositori.
 
 ---
