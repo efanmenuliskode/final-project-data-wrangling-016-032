@@ -208,6 +208,7 @@ def convert_categorical_dtypes(df: pd.DataFrame) -> pd.DataFrame:
     cat_cols = [
         "playlist_genre",
         "playlist_subgenre",
+        "primary_genre",
         "release_date_precision",
         "release_decade",
         "key",

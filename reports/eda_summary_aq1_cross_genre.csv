@@ -1,0 +1,7 @@
+grouping,group_label,n_tracks,pct_of_total,mean_popularity,std_popularity,median_popularity,q25_popularity,q75_popularity,iqr_popularity,zero_popularity_pct,mean_playlist_count,test_name,test_statistic,p_value,effect_size
+is_cross_genre,Single-Genre (1 genre),26820,94.6,38.02,23.1,41.0,20.0,56.0,36.0,9.73,1.05,Mann-Whitney U,32712189.5,0.0,0.5923
+is_cross_genre,Cross-Genre (2+ genres),1532,5.4,62.36,22.17,69.0,53.0,77.0,24.0,0.39,2.6,Mann-Whitney U,32712189.5,0.0,0.5923
+track_genre_count,1 genre,26820,94.6,38.02,23.1,41.0,20.0,56.0,36.0,9.73,1.05,Kruskal-Wallis H,1567.29,0.0,0.0552
+track_genre_count,2 genres,1304,4.6,60.19,21.87,67.0,50.0,76.0,26.0,0.46,2.33,Kruskal-Wallis H,1567.29,0.0,0.0552
+track_genre_count,3 genres,188,0.66,72.76,20.11,79.0,68.0,85.0,17.0,0.0,3.85,Kruskal-Wallis H,1567.29,0.0,0.0552
+track_genre_count,4+ genres,40,0.14,84.03,15.13,87.0,84.0,92.25,8.25,0.0,5.7,Kruskal-Wallis H,1567.29,0.0,0.0552

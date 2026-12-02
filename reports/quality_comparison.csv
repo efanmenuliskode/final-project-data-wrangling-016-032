@@ -1,0 +1,9 @@
+metric,dimension,before_pct,after_pct,delta_pct,notes
+Cell-level Completeness (Core 23 cols),Completeness,99.998,99.9999,0.0019,Raw had 15 missing metadata cells (5 rows x 3 cols); clean drops those 5 rows and sets 1 invalid tempo=0 to NaN
+Core Metadata Completeness,Completeness,99.98,100.0,0.02,"5 rows missing track_name, track_artist, and track_album_name simultaneously removed in C2.2"
+Exact Row Uniqueness,Uniqueness,100.0,100.0,0.0,Verified 0 exact full-row duplicates in both raw and cleaned datasets
+"Composite-Key Uniqueness (track_id, playlist_id)",Uniqueness,98.23,100.0,1.77,582 multi-subgenre playlist scraping duplicates resolved via keep_first + subgenre list aggregation
+Temporal Parseability / Year Coverage,Consistency,94.26,100.0,5.74,Strict YYYY-MM-DD coverage was 94.26%; multi-granularity parsing preserves 100% release_year coverage
+Text Format Cleanliness (playlist_name),Consistency,96.17,100.0,3.83,"1,257 playlist_name entries with multi-spaces or invisible Unicode characters normalized"
+Audio Domain Validity,Validity,99.9787,99.9814,0.0027,Evaluated as valid among non-null values (1 invalid tempo=0 set to NaN; 6 loudness>0 dB rows intentionally retained & flagged via is_loudness_above_0db)
+Semantic Categorical Typing,Type Conformity,0.0,100.0,100.0,"Converted key, mode, genres, precision, decade, and derived label columns to pandas category dtype"
